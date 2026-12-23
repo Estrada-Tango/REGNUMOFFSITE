@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="REGNUM MOBILE — Mobile Roleplay. Сервер SLIVA.">
+<title>REGNUM MOBILE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+ background:#080808;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+:root{
+ --gold:#d5a83d;
+ --light:#f5d477;
+ --muted:#b9ad91;
+}
+
+header{
+ position:fixed;
+ top:0;
+ width:100%;
+ z-index:10;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:17px 7%;
+ background:#080808ed;
+ border-bottom:1px solid #73551e;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:4px;
+ color:var(--light);
+ text-decoration:none;
+}
+
+.logo small{
+ display:block;
+ font-size:9px;
+ letter-spacing:5px;
+ color:#aaa;
+ margin-top:3px;
+}
+
+nav{display:flex;gap:20px}
+
+nav a{
+ font-size:12px;
+ color:#ddd;
+ text-decoration:none;
+}
+
+nav a:hover{color:var(--gold)}
+
+.menu{
+ display:none;
+ background:none;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ padding:9px;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero{
+ position:relative;
+ overflow:hidden;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:260px 20px 70px;
+ background:
+ radial-gradient(ellipse at 50% 30%,#38280f 0%,#151006 35%,#080808 75%);
+}
+
+.crown-art{
+ position:absolute;
+ width:min(390px,85vw);
+ height:auto;
+ top:9%;
+ left:50%;
+ transform:translateX(-50%);
+ filter:
+  drop-shadow(0 0 12px rgba(218,169,66,.65))
+  drop-shadow(0 0 35px rgba(218,169,66,.3));
+ z-index:1;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:800px;
+}
+
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:12px;
+}
+
+.hero h1{
+ font-size:clamp(55px,12vw,105px);
+ letter-spacing:7px;
+ margin:20px 0;
+ text-shadow:0 5px 25px #000;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.subtitle{
+ letter-spacing:7px;
+ color:#ddd;
+}
+
+.hero p{
+ color:#c9c0aa;
+ line-height:1.8;
+ margin:25px auto;
+ max-width:600px;
+}
+
+.actions{
+ display:flex;
+ justify-content:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.btn{
+ display:inline-block;
+ padding:15px 25px;
+ background:linear-gradient(135deg,#f5d477,#a97819);
+ color:#090909;
+ font-weight:bold;
+ text-decoration:none;
+ border:1px solid var(--gold);
+ transition:.3s;
+}
+
+.btn:hover{transform:translateY(-4px)}
+
+.outline{
+ background:transparent;
+ color:var(--light);
+}
+
+/* РАЗДЕЛЫ */
+
+section{padding:85px 8%}
+
+.heading{
+ text-align:center;
+ margin-bottom:40px;
+}
+
+.heading small{
+ color:var(--gold);
+ letter-spacing:5px;
+}
+
+.heading h2{
+ font-size:36px;
+ margin-top:12px;
+}
+
+.heading h2 span{color:var(--gold)}
+
+.about{background:#101010}
+
+.about p{
+ max-width:780px;
+ margin:auto;
+ text-align:center;
+ line-height:2;
+ color:var(--muted);
+}
+
+/* СЕРВЕР */
+
+.server{
+ max-width:750px;
+ margin:auto;
+ text-align:center;
+ padding:45px 20px;
+ border:1px solid var(--gold);
+ background:radial-gradient(ellipse at top,#38280f,#101010 70%);
+}
+
+.server h3{
+ font-size:55px;
+ letter-spacing:9px;
+ color:var(--gold);
+}
+
+.server p{
+ color:#c9bd9e;
+ line-height:1.8;
+ margin:18px 0;
+}
+
+/* НОВОСТИ */
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
+}
+
+.card{
+ background:#151515;
+ padding:25px;
+ border:1px solid #51401f;
+ border-left:3px solid var(--gold);
+}
+
+.card small{
+ color:var(--gold);
+ letter-spacing:2px;
+}
+
+.card h3{
+ color:var(--light);
+ margin:15px 0;
+}
+
+.card p{
+ color:var(--muted);
+ line-height:1.7;
+ font-size:14px;
+}
+
+/* КОМАНДА */
+
+.team{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
+}
+
+.person{
+ text-align:center;
+ padding:30px;
+ background:#151515;
+ border:1px solid #51401f;
+}
+
+.person .crown{
+ font-size:38px;
+ color:var(--gold);
+}
+
+.person h3{
+ color:var(--light);
+ margin:12px;
+}
+
+.person p{color:var(--muted)}
+
+/* СКАЧИВАНИЕ */
+
+.download{
+ text-align:center;
+ background:linear-gradient(135deg,#211807,#080808);
+}
+
+.download p{
+ color:var(--muted);
+ max-width:550px;
+ margin:20px auto 30px;
+ line-height:1.8;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#8c805f;
+ border-top:1px solid #493919;
+ font-size:12px;
+ line-height:2;
+}
+
+footer strong{color:var(--gold)}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media(max-width:750px){
+ header{padding:14px 5%}
+
+ .menu{display:block}
+
+ nav{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  background:#090909;
+  padding:20px;
+  flex-direction:column;
+  text-align:center;
+ }
+
+ nav.open{display:flex}
+
+ .grid,.team{grid-template-columns:1fr}
+
+ section{padding:65px 6%}
+
+ .hero h1{letter-spacing:4px}
+
+ .crown-art{
+  width:min(330px,90vw);
+  top:12%;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="#home" class="logo">
+  REGNUM
+  <small>MOBILE ROLEPLAY</small>
+ </a>
+
+ <button class="menu" onclick="toggleMenu()">МЕНЮ ☰</button>
+
+ <nav id="nav">
+  <a href="#home" onclick="closeMenu()">ГЛАВНАЯ</a>
+  <a href="#about" onclick="closeMenu()">О ПРОЕКТЕ</a>
+  <a href="#server" onclick="closeMenu()">СЕРВЕР</a>
+  <a href="#news" onclick="closeMenu()">НОВОСТИ</a>
+  <a href="#team" onclick="closeMenu()">КОМАНДА</a>
+  <a href="#download" onclick="closeMenu()">СКАЧАТЬ</a>
+ </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+ <!-- РЕАЛИСТИЧНАЯ ЗОЛОТАЯ КОРОНА -->
+
+ <svg class="crown-art" viewBox="0 0 500 330"
+      xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+   <linearGradient id="royalGold" x1="0" y1="0" x2="0.8" y2="1">
+    <stop offset="0%" stop-color="#fff9ce"/>
+    <stop offset="15%" stop-color="#ffe89a"/>
+    <stop offset="35%" stop-color="#dca638"/>
+    <stop offset="55%" stop-color="#fff0a8"/>
+    <stop offset="75%" stop-color="#a96c16"/>
+    <stop offset="100%" stop-color="#f8d36c"/>
+   </linearGradient>
+
+   <linearGradient id="goldSide" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#80500d"/>
+    <stop offset="45%" stop-color="#f6d477"/>
+    <stop offset="100%" stop-color="#75440b"/>
+   </linearGradient>
+
+   <radialGradient id="ruby">
+    <stop offset="0%" stop-color="#ffb5a9"/>
+    <stop offset="35%" stop-color="#e32636"/>
+    <stop offset="75%" stop-color="#8b001b"/>
+    <stop offset="100%" stop-color="#42000c"/>
+   </radialGradient>
+
+   <radialGradient id="sapphire">
+    <stop offset="0%" stop-color="#c5f5ff"/>
+    <stop offset="35%" stop-color="#38bde9"/>
+    <stop offset="75%" stop-color="#07518f"/>
+    <stop offset="100%" stop-color="#071e48"/>
+   </radialGradient>
+
+   <filter id="crownGlow">
+    <feGaussianBlur stdDeviation="7"/>
+   </filter>
+  </defs>
+
+  <!-- ЗОЛОТОЕ СВЕЧЕНИЕ -->
+  <path d="M75 220 L45 55 L145 130 L250 15 L355 130 L455 55 L425 220Z"
+        fill="#dca638" opacity=".25" filter="url(#crownGlow)"/>
+
+  <!-- ОСНОВНАЯ ФОРМА -->
+  <path d="M65 205 L35 55 L145 125 L250 15 L355 125 L465 55 L435 205Z"
+        fill="url(#royalGold)"
+        stroke="#ffe8a0" stroke-width="5"
+        stroke-linejoin="round"/>
+
+  <!-- БОКОВЫЕ ГРАНИ -->
+  <path d="M65 205 L35 55 L105 145 L130 205Z"
+        fill="#a66c18" opacity=".65"/>
+
+  <path d="M435 205 L465 55 L395 145 L370 205Z"
+        fill="#9b6215" opacity=".65"/>
+
+  <!-- ЦЕНТРАЛЬНЫЕ ГРАНИ -->
+  <path d="M145 125 L250 15 L250 205 L130 205Z"
+        fill="#fff0ae" opacity=".35"/>
+
+  <path d="M250 15 L355 125 L370 205 L250 205Z"
+        fill="#9e671b" opacity=".35"/>
+
+  <!-- ОСНОВА КОРОНЫ -->
+  <path d="M65 205 Q250 240 435 205 L420 270 Q250 305 80 270Z"
+        fill="url(#goldSide)" stroke="#ffe5a0" stroke-width="5"/>
+
+  <path d="M80 225 Q250 260 420 225"
+        fill="none" stroke="#fff1b7" stroke-width="5"/>
+
+  <!-- ОРНАМЕНТ -->
+  <path d="M105 250 Q250 285 395 250"
+        fill="none" stroke="#ffe6a0" stroke-width="3"/>
+
+  <g fill="#ffe6a0">
+   <circle cx="125" cy="248" r="5"/>
+   <circle cx="165" cy="258" r="5"/>
+   <circle cx="210" cy="264" r="5"/>
+   <circle cx="250" cy="266" r="6"/>
+   <circle cx="290" cy="264" r="5"/>
+   <circle cx="335" cy="258" r="5"/>
+   <circle cx="375" cy="248" r="5"/>
+  </g>
+
+  <!-- ДРАГОЦЕННЫЕ КАМНИ -->
+  <path d="M250 85 L270 105 L250 135 L230 105Z"
+        fill="url(#ruby)" stroke="#fff0a8" stroke-width="4"/>
+
+  <circle cx="145" cy="145" r="17"
+          fill="url(#sapphire)" stroke="#fff0a8" stroke-width="4"/>
+
+  <circle cx="355" cy="145" r="17"
+          fill="url(#sapphire)" stroke="#fff0a8" stroke-width="4"/>
+
+  <circle cx="85" cy="185" r="10"
+          fill="url(#ruby)" stroke="#ffe8a0" stroke-width="3"/>
+
+  <circle cx="415" cy="185" r="10"
+          fill="url(#ruby)" stroke="#ffe8a0" stroke-width="3"/>
+
+  <!-- БЛИКИ -->
+  <g fill="white" opacity=".8">
+   <path d="M250 24 L255 42 L273 47 L255 52 L250 70 L245 52 L227 47 L245 42Z"/>
+   <path d="M145 116 L149 127 L160 131 L149 135 L145 146 L141 135 L130 131 L141 127Z"/>
+   <path d="M355 116 L359 127 L370 131 L359 135 L355 146 L351 135 L340 131 L351 127Z"/>
+  </g>
+
+ </svg>
+
+ <div class="hero-content">
+  <div class="eyebrow">НОВАЯ ЭПОХА MOBILE ROLEPLAY</div>
+
+  <h1>REG<span>NUM</span></h1>
+
+  <div class="subtitle">MOBILE ROLEPLAY</div>
+
+  <p>
+   Добро пожаловать в REGNUM MOBILE!
+   Создай собственную историю, найди своё место
+   в игровом мире и стань частью нашего сообщества.
+  </p>
+
+  <div class="actions">
+   <a href="#server" class="btn">НАШ СЕРВЕР</a>
+   <a href="#about" class="btn outline">О ПРОЕКТЕ</a>
+  </div>
+ </div>
+
+</section>
+
+<section class="about" id="about">
+ <div class="heading">
+  <small>О НАС</small>
+  <h2>МИР <span>REGNUM</span></h2>
+ </div>
+
+ <p>
+  REGNUM MOBILE — игровой проект в жанре Mobile RolePlay.
+  Наша цель — создать интересный игровой мир, где каждый
+  сможет развивать персонажа, взаимодействовать с другими
+  игроками и создавать собственную историю.
+  Следите за новостями и готовьтесь к ЗБТ!
+ </p>
+</section>
+
+<section id="server">
+ <div class="heading">
+  <small>ИГРОВОЙ МИР</small>
+  <h2>НАШ <span>СЕРВЕР</span></h2>
+ </div>
+
+ <div class="server">
+  <h3>SLIVA</h3>
+  <p>REGNUM MOBILE • ЕДИНСТВЕННЫЙ СЕРВЕР</p>
+  <p>
+   Главный игровой сервер нашего проекта.
+   Информация о запуске и начале закрытого
+   бета-тестирования появится в новостях.
+  </p>
+ </div>
+</section>
+
+<section id="news">
+ <div class="heading">
+  <small>БУДЬ В КУРСЕ</small>
+  <h2>ПОСЛЕДНИЕ <span>НОВОСТИ</span></h2>
+ </div>
+
+ <div class="grid">
+  <article class="card">
+   <small>ГЛАВНАЯ НОВОСТЬ</small>
+   <h3>ОТКРЫТИЕ СЕРВЕРА SLIVA</h3>
+   <p>
+    Открытие сервера SLIVA в закрытом бета-тестировании
+    уже совсем скоро. Следите за новостями REGNUM MOBILE!
+   </p>
+  </article>
+
+  <article class="card">
+   <small>НОВОСТИ ПРОЕКТА</small>
+   <h3>REGNUM MOBILE</h3>
+   <p>
+    Мы продолжаем готовить проект к запуску.
+    Впереди новые подробности, события и новости.
+   </p>
+  </article>
+ </div>
+</section>
+
+<section id="team">
+ <div class="heading">
+  <small>СОЗДАТЕЛИ ПРОЕКТА</small>
+  <h2>НАША <span>КОМАНДА</span></h2>
+ </div>
+
+ <div class="team">
+  <div class="person">
+   <div class="crown">♛</div>
+   <h3>Василий Великий</h3>
+   <p>Владелец REGNUM MOBILE</p>
+  </div>
+
+  <div class="person">
+   <div class="crown">♛</div>
+   <h3>Слива Напуканый</h3>
+   <p>Владелец REGNUM MOBILE</p>
+  </div>
+ </div>
+</section>
+
+<section class="download" id="download">
+ <div class="heading">
+  <small>СКОРО В ИГРЕ</small>
+  <h2>СТАНЬ ЧАСТЬЮ <span>REGNUM</span></h2>
+ </div>
+
+ <p>
+  Игровой лаунчер REGNUM MOBILE готовится к выпуску.
+  Когда APK станет доступен, здесь появится ссылка для скачивания.
+ </p>
+
+ <span class="btn outline">СКОРО ДОСТУПНО</span>
+</section>
+
+</main>
+
+<footer>
+ <strong>REGNUM MOBILE</strong><br>
+ MOBILE ROLEPLAY • SERVER SLIVA<br>
+ © 2026 REGNUM MOBILE. Все права защищены.
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("open");
+}
+
+function closeMenu(){
+ document.getElementById("nav").classList.remove("open");
+}
+</script>
+
+</body>
+</html>
